@@ -65,7 +65,7 @@ Aplicação web responsiva onde o cliente navega pelo catálogo, filtra por tama
 * Gerenciar Pedidos << extend >> Aprovar Troca/Devolução (quando houver solicitação).
 
 ## Caso de Uso Crítico(Completo) 
-
+[Baixar planilha](https://github.com/akog777/DS2/raw/main/usercase_critico.xlsx)
 
 Regras de negócio (essenciais e simples)
 * RB1: Cada produto possui variações por tamanho e cor; o estoque é por variação.
