@@ -29,10 +29,50 @@ Aplicação web responsiva onde o cliente navega pelo catálogo, filtra por tama
 
 
 ## Modelo de caso de uso:
+### Atores
+* Cliente
+* Funcionário
+* Gerente
+* Gateway de Pagamento (ator externo)
 
-Identificar casos de uso de negócio por ator (cumprir metas do usuário);
-Descrever os casos de uso de forma resumida;
-Descrever 1 caso de uso crítico/mais importante do sistema de forma completa;
+### Casos de uso por ator (resumo)
+
+**Cliente**
+1. Cadastrar-se – informa dados básicos e cria conta.
+1. Autenticar-se – faz login.
+1. Navegar Catálogo – lista/filtra por categoria, tamanho, cor, preço.
+1. Adicionar ao Carrinho – escolhe variação (tamanho/cor).
+1. Remover/Alterar Quantidades – ajusta itens no carrinho.
+1. Finalizar Compra (Checkout) – confirma endereço, frete, pagamento.
+1. Acompanhar Pedido – vê status (processando, enviado…).
+1. Solicitar Troca/Devolução – abre solicitação pós-venda (opcional).
+
+**Funcionário**
+1. Cadastrar Produto – nome, descrição, preço, fotos, variações.
+1. Atualizar Estoque – entrada/saída por variação (tamanho/cor).
+1. Gerenciar Pedidos – muda status, registra observações.
+1. Aprovar Troca/Devolução – analisa solicitação e executa.
+
+**Gerente**
+1. Gerar Relatórios – vendas por período, produtos mais vendidos.
+1. Gerenciar Promoções – cupons, descontos, campanhas.
+
+**Gateway de Pagamento (externo)**
+1. Processar Pagamento – autoriza/nega transações.
+1. Relações <<include>> e << extend >> (idéia geral).
+* Finalizar Compra << include >> Calcular Frete, Calcular Total, Processar Pagamento.
+* Finalizar Compra << extend >> Aplicar Cupom (opcional).
+* Gerenciar Pedidos << extend >> Aprovar Troca/Devolução (quando houver solicitação).
+
+## Caso de Uso Crítico(Completo) 
+
+
+Regras de negócio (essenciais e simples)
+* RB1: Cada produto possui variações por tamanho e cor; o estoque é por variação.
+* RB2: Cupom pode ter validade, uso único por cliente e valor mínimo de compra.
+* RB3: Dados de cartão não são armazenados pelo sistema; apenas pelo gateway.
+* RB4: Pedido só muda para “Processando” com pagamento autorizado.
+
 
 
 <img width="728" height="1147" alt="diagrama_usercase" src="https://github.com/user-attachments/assets/6f54f22c-6f0c-4e1b-b682-6285001c4790" />
