@@ -64,7 +64,7 @@ Aplicação web responsiva onde o cliente navega pelo catálogo, filtra por tama
 * Finalizar Compra << extend >> Aplicar Cupom (opcional).
 * Gerenciar Pedidos << extend >> Aprovar Troca/Devolução (quando houver solicitação).
 
-## Caso de Uso Crítico(Completo) 
+### Caso de Uso Crítico(Completo) 
 [Baixar planilha](https://github.com/akog777/DS2/raw/main/usercase_critico.xlsx)
 
 Regras de negócio (essenciais e simples)
@@ -73,6 +73,5 @@ Regras de negócio (essenciais e simples)
 * RB3: Dados de cartão não são armazenados pelo sistema; apenas pelo gateway.
 * RB4: Pedido só muda para “Processando” com pagamento autorizado.
 
-
-
+### Diagrama de Caso de Uso
 <img width="728" height="1147" alt="diagrama_usercase" src="https://github.com/user-attachments/assets/6f54f22c-6f0c-4e1b-b682-6285001c4790" />
