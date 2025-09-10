@@ -52,9 +52,11 @@
 **GatewayPagamento (externo)**
 * Responsável por autorizar transações.
 
+***
 <img/>
+***
 
-## Descrição da modelagem
+### Descrição da modelagem
 A construção do modelo de domínio foi um processo que combinou diferentes técnicas para garantir que os conceitos do negócio, definidos no TG1, fossem representados de forma fiel e robusta.
 
 
@@ -84,3 +86,4 @@ Identificamos que a estrutura do nosso problema se encaixava em padrões de aná
 2. Vocês podem construir wireframes (baixa fidelidade);
 3. Façam essa atividade utilizando a ferramenta Figma;
 4. Na Wiki do projeto apresentem imagens das telas e descrevam quais seus principais elementos e os seus objetivos. Vocês podem enviar o link interativo do protótipo.
+***
