@@ -1,8 +1,59 @@
-## Modelo de Domínio:
+# Modelo de Domínio
 
-1. Realize a modelagem de domínio para o projeto;
-2. Vocês podem utilizar qualquer uma das 3 formas de realizar a modelagem, inclusive usar mais de uma forma;
-3. Descreva como a modelagem foi realizada. Por exemplo, quais partes foram definidas usando padrões de análise e quais modificações foram realizadas; quais partes foram descritas tendo como base os casos de uso, etc.;
+## Entidades Principais:
+
+### Cliente
+* idCliente, nome, email, senha, endereço
+* Relacionamento: faz Pedidos, solicita Troca/Devolução
+
+### Produto 
+* idProduto, nome, descrição, preço, categoria
+* Relacionamento: possui Variações (tamanho/cor)
+
+### VariaçãoProduto
+* idVariação, tamanho, cor, quantidadeEstoque
+* Relacionamento: pertence a Produto
+
+### Carrinho
+* idCarrinho, dataCriação
+* Relacionamento: contém ItensCarrinho
+
+### ItemCarrinho
+* idItem, quantidade
+* Relacionamento: vincula Carrinho a VariaçãoProduto
+
+### Pedido
+* idPedido, data, status, valorTotal
+* Relacionamento: pertence a Cliente; contém ItensPedido; gera Pagamento
+
+### ItemPedido
+* idItemPedido, quantidade, subtotal
+* Relacionamento: vincula Pedido a VariaçãoProduto
+
+### Pagamento
+* idPagamento, status (autorizado/negado), formaPagamento
+* Relacionamento: associado a Pedido, processado via GatewayPagamento
+
+### Troca/Devolução
+* idTroca, motivo, status
+* Relacionamento: pertence a Pedido, aprovado por Funcionário
+
+### Funcionário
+* idFunc, nome, login
+* Relacionamento: gerencia Produtos, Estoque, Pedidos
+
+### Gerente
+* idGerente, nome, login
+* Relacionamento: cria Relatórios e Promoções
+
+### Promoção
+* idPromo, tipo (desconto/cupom), validade, valor
+
+### GatewayPagamento (externo)
+* Responsável por autorizar transações.
+
+
+
 
 ## Prototipação:
 
