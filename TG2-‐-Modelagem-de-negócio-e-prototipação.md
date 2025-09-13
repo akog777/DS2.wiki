@@ -77,13 +77,10 @@ Identificamos que a estrutura do nosso problema se encaixava em padrões de aná
 * **Padrão "Type-Object" (Tipo-Objeto):** O conceito de um Produto genérico que possui diferentes VariacoesProduto é uma aplicação deste padrão, permitindo grande flexibilidade no catálogo.
 
 
-
-
-
 ## Prototipação:
+<img width="1360" height="905" alt="home" src="https://github.com/user-attachments/assets/c25159d4-6c07-4be5-b039-37715d422861" />
+<img width="1358" height="902" alt="produto" src="https://github.com/user-attachments/assets/e22863da-7ff4-4951-810f-493fe115f26c" />
+<img width="1359" height="905" alt="carrinho" src="https://github.com/user-attachments/assets/4260327e-fcbf-4373-bc99-d5112d8aa80e" />
+<img width="1345" height="905" alt="checkout" src="https://github.com/user-attachments/assets/f144755c-14ef-4f39-9709-b4c101bd3161" />
 
-1. Tendo em vista as interações que os usuários terão com o sistema proposto, elabore a prototipação das telas e navegabilidade;
-2. Vocês podem construir wireframes (baixa fidelidade);
-3. Façam essa atividade utilizando a ferramenta Figma;
-4. Na Wiki do projeto apresentem imagens das telas e descrevam quais seus principais elementos e os seus objetivos. Vocês podem enviar o link interativo do protótipo.
 ***
