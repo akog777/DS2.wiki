@@ -77,7 +77,7 @@ Identificamos que a estrutura do nosso problema se encaixava em padrões de aná
 * **Padrão "Type-Object" (Tipo-Objeto):** O conceito de um Produto genérico que possui diferentes VariacoesProduto é uma aplicação deste padrão, permitindo grande flexibilidade no catálogo.
 
 ***
-<img width="1000" height="750" alt="home" src="https://github.com/user-attachments/assets/a83d792e-e8e1-4d89-8e02-3704d4b87233" />
+<img width="1366" height="768" alt="home" src="https://github.com/user-attachments/assets/a83d792e-e8e1-4d89-8e02-3704d4b87233" />
 
 ## Prototipação:
 
