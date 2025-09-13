@@ -76,6 +76,7 @@ Identificamos que a estrutura do nosso problema se encaixava em padrões de aná
 * **Padrão "Transaction" (Transação):** Para representar a venda de um produto, criamos a classe associativa ItemPedido. Ela armazena informações específicas do momento da transação, como a quantidade e o precoUnitario, garantindo a integridade histórica dos dados mesmo que o preço do produto mude no futuro.
 * **Padrão "Type-Object" (Tipo-Objeto):** O conceito de um Produto genérico que possui diferentes VariacoesProduto é uma aplicação deste padrão, permitindo grande flexibilidade no catálogo.
 
+***
 
 ## Prototipação:
 <img width="1360" height="905" alt="home" src="https://github.com/user-attachments/assets/c25159d4-6c07-4be5-b039-37715d422861" />
