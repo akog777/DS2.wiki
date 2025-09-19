@@ -53,7 +53,9 @@
 * Responsável por autorizar transações.
 
 ***
-![dominio](https://github.com/user-attachments/assets/89ff0089-6a8e-44f8-8d0e-34d8222cfb65)
+
+<img width="447" height="424" alt="diagrama_dominio" src="https://github.com/user-attachments/assets/6dc7397f-e74a-46b2-a0c1-ac2687433a0b" />
+
 ***
 
 ### Descrição da modelagem
