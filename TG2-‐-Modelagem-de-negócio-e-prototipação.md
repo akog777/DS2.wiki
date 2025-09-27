@@ -1,6 +1,6 @@
 ## Modelo de Domínio
 
-### Entidades Principais:
+## Entidades Principais:
 
 **Cliente**
 * idCliente, nome, email, senha, endereço
@@ -82,19 +82,56 @@ Identificamos que a estrutura do nosso problema se encaixava em padrões de aná
 
 ## Prototipação:
 
-**PAGINA INICIAL**
+### Página Inicial
+**Objetivo da tela:** Apresentar os principais produtos da loja para atrair o interesse do usuário logo na entrada.
+
+
+**Elementos e suas funções:**
+* **Produtos em Destaque:**  Exibição de três produtos com imagem, nome, preço e botão “Ver Detalhes”.
+* **Botão “Ver Detalhes”:** Leva o usuário à página individual do produto.
+* **Filtros (Categoria, Cor, Tamanho):** Permitem ao usuário refinar a busca por produtos.
+* **Botões no topo (Catálogo, Carrinho, Finalizar Compra):** Navegação rápida entre seções da loja.
+
 <img width="1225" height="573" alt="home" src="https://github.com/user-attachments/assets/2fe23c34-1fb3-49e6-adea-8dcc0a4153da" />
 
 
-**PAGINA PRODUTO**
+### Página Produto
+**Objetivo da tela:** Permitir ao usuário visualizar detalhes do produto e realizar a seleção de opções antes da compra.
+
+
+**Elementos e suas funções:**
+* **Nome e Preço do Produto:** Informações principais para decisão de compra.
+* **Descrição:** Destaca os benefícios e características do produto.
+* **Seleção de Tamanho e Cor:** Personalização da escolha do item.
+* **Botão “Adicionar ao Carrinho”:** Inicia o processo de compra.
+* **Botões de navegação (Catálogo, Carrinho, Finalizar Compra):** Mantêm o fluxo de navegação.
+
 <img width="1222" height="689" alt="produto" src="https://github.com/user-attachments/assets/f43ff852-c849-4f54-9325-e943afbc09e7" />
 
 
-**PAGINA CARRINHO**
+### Página Carrinho
+**Objetivo da tela:** Exibir os itens selecionados e permitir ajustes antes da finalização da compra.
+
+
+**Elementos e suas funções:**
+* **Resumo do Item (Nome, Tamanho, Cor, Preço):** Confirmação do que foi adicionado.
+* **Botão “Remover”:** Permite excluir o item do carrinho.
+* **Resumo do Pedido (Subtotal, Frete, Descontos, Total):** Transparência nos custos.
+* **Botão “Finalizar Compra”:** Avança para o checkout.
+
 <img width="1216" height="531" alt="carrinho" src="https://github.com/user-attachments/assets/06452578-9e0c-4f7a-83de-25e24b302501" />
 
 
-**PAGINA CHECKOUT**
+### Página Checkout
+**Objetivo da tela:** Concluir a compra com confirmação de endereço, pagamento e revisão do pedido.
+
+
+**Elementos e suas funções:**
+* **Endereço de Entrega:** Confirmação ou alteração do local de envio.
+* **Opções de Pagamento (Cartão, Boleto, Pix):** Flexibilidade para o cliente.
+* **Revisão do Pedido:** Recapitulação dos itens e valores.
+* **Botão “Confirmar Compra”:** Finaliza a transação.
+
 <img width="1218" height="725" alt="checkout" src="https://github.com/user-attachments/assets/452b7d78-34c0-434c-b7db-967b35b2caad" />
 
 
