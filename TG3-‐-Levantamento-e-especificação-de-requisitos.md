@@ -20,9 +20,10 @@
 
 
 ## Especificação de requisitos:
-1. Os requisitos do sistema devem ser formalizados em uma especificação de requisitos;
-2. O template dos requisitos suplementares deve ser utilizado para construir a especificação;
-3. Crie uma seção para descrever os requisitos funcionais. Esses requisitos podem ser descritos utilizando casos
-de uso.
-4. Crie seções para descrever os requisitos não funcionais;
-5. Crie uma seção para descrever regras de negócio.
+[especificacao_complementar.docx](https://github.com/user-attachments/files/22574632/especificacao_complementar.docx)
+
+### Regras de Negócio:
+* **RB01** – Estoque é controlado por variação de tamanho e cor.
+* **RB02** – Cupom pode ter validade, uso único e valor mínimo de compra.
+* **RB03** – Dados de cartão não são armazenados pelo sistema.
+* **RB04** – Pedido só muda para “Processando” após pagamento autorizado.
