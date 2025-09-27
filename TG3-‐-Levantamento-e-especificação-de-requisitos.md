@@ -20,7 +20,7 @@
 
 
 ## Especificação de requisitos:
-[especificacao_complementar.docx](https://github.com/user-attachments/files/22574632/especificacao_complementar.docx)
+[especificacao_complementar.docx](https://github.com/user-attachments/files/22574768/especificacao_complementar.docx)
 
 ### Regras de Negócio:
 * **RB01** – Estoque é controlado por variação de tamanho e cor.
