@@ -1,26 +1,22 @@
 ## Diagrama de Sequência de Projeto
-
 O diagrama de sequência abaixo representa o caso de uso principal “Finalizar Compra”, que descreve o fluxo de interação entre o cliente e os componentes do sistema durante o processo de checkout.
 
 <img width="1944" height="684" alt="diag_seq" src="https://github.com/user-attachments/assets/e216137e-1c19-4083-836a-015af14c25b6" />
 
 
-O diagrama evidencia as interações principais entre os componentes do sistema:
+* O diagrama evidencia as interações principais entre os componentes do sistema:
+1.  O Cliente inicia a finalização da compra.
+1.  O ControladorCompra atua como coordenador do caso de uso, validando dados, consultando estoque, processando o pagamento e gerando o pedido.
+1.  Classes de domínio como Carrinho, Estoque, Pedido e Pagamento executam suas respectivas responsabilidades.
+1.  O GatewayPagamento representa a integração com um serviço externo.
 
-O Cliente inicia a finalização da compra.
-
-O ControladorCompra atua como coordenador do caso de uso, validando dados, consultando estoque, processando o pagamento e gerando o pedido.
-
-Classes de domínio como Carrinho, Estoque, Pedido e Pagamento executam suas respectivas responsabilidades.
-
-O GatewayPagamento representa a integração com um serviço externo.
-
-2. Aplicação dos Padrões GRASP
+## Aplicação dos Padrões GRASP
 
 A seguir, os principais padrões GRASP (General Responsibility Assignment Software Patterns) aplicados no design do sistema e observados no diagrama:
 
 Padrão GRASP	Classe / Objeto	Descrição da aplicação	Justificativa / Benefício
-Controller	ControladorCompra	Coordena o fluxo do caso de uso “Finalizar Compra”.	Centraliza a lógica de aplicação, separando a interface da lógica de negócio.
+Controller	ControladorCompra	Coordena o fluxo do caso de uso “Finalizar Compra”.
+Centraliza a lógica de aplicação, separando a interface da lógica de negócio.
 Information Expert	Carrinho, Estoque, Pedido, Pagamento	Cada classe executa tarefas relacionadas às informações que ela possui (ex: Carrinho conhece seus itens; Estoque conhece as quantidades; Pedido conhece o total e o status).	Promove coesão alta e delega responsabilidades a quem tem os dados.
 Creator	ControladorCompra cria Pedido e Pagamento.	O controlador recebe os dados necessários e é responsável por criar os objetos que agregam essas informações.	Facilita a criação centralizada e coerente de objetos complexos.
 Low Coupling	Todas as classes	As dependências são bem delimitadas: o controlador se comunica com classes de domínio e serviços externos sem dependência direta entre elas.	Reduz impacto de mudanças e facilita manutenção.
@@ -28,7 +24,9 @@ High Cohesion	Carrinho, Pedido, Pagamento, Estoque	Cada classe possui uma respon
 Pure Fabrication	GatewayPagamento	Classe de serviço que representa integração externa (não faz parte direta do domínio).	Mantém baixo acoplamento com serviços de terceiros e separa infraestrutura da lógica de negócio.
 Indirection	ControladorCompra	Atua como intermediário entre interface (Página de Checkout) e objetos de domínio.	Evita dependência direta entre a interface e as classes de negócio.
 Protected Variations	GatewayPagamento (via interface ou API externa)	A variação de provedores de pagamento é protegida através de abstração.	Facilita substituição de meios de pagamento sem afetar o resto do sistema.
-3. Descrição e Justificativas dos Padrões
+
+
+## Descrição e Justificativas dos Padrões
 Controller
 
 O padrão Controller foi aplicado na classe ControladorCompra, responsável por receber e coordenar todas as mensagens do caso de uso “Finalizar Compra”.
