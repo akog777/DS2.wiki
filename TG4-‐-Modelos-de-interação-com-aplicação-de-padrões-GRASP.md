@@ -1,41 +1,8 @@
-TG4 – Modelos de interação com aplicação de padrões GRASP
-
-Disciplina: Desenvolvimento de Sistemas II
-Sistema: E-commerce – Processo de Finalização de Compra
-
-1. Diagrama de Sequência de Projeto
+## Diagrama de Sequência de Projeto
 
 O diagrama de sequência abaixo representa o caso de uso principal “Finalizar Compra”, que descreve o fluxo de interação entre o cliente e os componentes do sistema durante o processo de checkout.
 
-@startuml
-title Diagrama de Sequência: Finalizar Compra
-
-actor Cliente as Cliente
-participant "Página de Checkout" as PaginaCheckout
-participant "ControladorCompra" as ControladorCompra
-participant "Carrinho" as Carrinho
-participant "Estoque" as Estoque
-participant "GatewayPagamento" as GatewayPagamento
-participant "Pedido" as Pedido
-participant "Pagamento" as Pagamento
-
-Cliente -> PaginaCheckout: 1. Iniciar finalização da compra
-PaginaCheckout -> ControladorCompra: 2. Finalizar compra com dados do cliente e itens do carrinho
-ControladorCompra -> Carrinho: 3. Obter itens do carrinho
-Carrinho --> ControladorCompra: 4. Retornar itens do carrinho
-ControladorCompra -> Estoque: 5. Verificar disponibilidade de estoque para os itens
-Estoque --> ControladorCompra: 6. Confirmar que o estoque está disponível
-ControladorCompra -> Cliente: 7. Validar dados do cliente
-Cliente --> ControladorCompra: 8. Retornar dados do cliente validados
-ControladorCompra -> GatewayPagamento: 9. Processar pagamento com total e forma de pagamento
-GatewayPagamento --> ControladorCompra: 10. Confirmar que o pagamento foi processado com sucesso
-ControladorCompra -> Pedido: 11. Criar pedido com itens e dados do cliente
-Pedido -> Pagamento: 12. Criar pagamento com total e forma de pagamento
-Pagamento --> Pedido: 13. Confirmar que o pagamento foi criado
-Pedido --> ControladorCompra: 14. Retornar pedido criado
-ControladorCompra -> PaginaCheckout: 15. Confirmar compra com ID do pedido e status
-PaginaCheckout -> Cliente: 16. Exibir confirmação de que a compra foi finalizada com sucesso
-@enduml
+<img width="1944" height="684" alt="diag_seq" src="https://github.com/user-attachments/assets/e216137e-1c19-4083-836a-015af14c25b6" />
 
 
 O diagrama evidencia as interações principais entre os componentes do sistema:
