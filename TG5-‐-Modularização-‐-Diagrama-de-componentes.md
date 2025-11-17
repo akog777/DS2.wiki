@@ -1,3 +1,15 @@
+# 🧱 Arquitetura – Diagrama de Componentes (Visão de Alto Nível)
+
+Este documento apresenta o **diagrama de componentes de alto nível** do sistema **DS2**, baseado nos artefatos anteriores (TG1 a TG4).  
+A arquitetura segue o padrão **3 camadas (N-Tier)**:  
+**Interface do Usuário → Lógica de Negócio → Gerenciamento de Dados**
+
+---
+
+## 📊 Visão Geral da Arquitetura
+
+### **Diagrama de Componentes**
+![Imagem do WhatsApp de 2025-11-16 à(s) 22 49 24_c49683f9](https://github.com/user-attachments/assets/d4e7e059-c7a3-44d6-9f46-fc2cd2f5a9e7)
 
 ---
 
