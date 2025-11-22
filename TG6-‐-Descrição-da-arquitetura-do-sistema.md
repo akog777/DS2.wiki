@@ -1,9 +1,14 @@
 ## **Diagrama de Pacotes (Modelo em MVC Estendido)**
 
-A arquitetura do sistema de E-commerce segue o padrão **MVC estendido**, incorporando as camadas de **Serviços** e **Infraestrutura**, conforme definido nos TG2 e TG4.  
+A arquitetura do sistema de E-commerce segue o padrão **MVC estendido**, incorporando as camadas de **Serviços** e **Infraestrutura**.
+
+
 O modelo foi projetado para garantir **baixo acoplamento (Low Coupling)**:  
 - A *View* não conhece a *Infraestrutura*.  
 - O *Domínio* é completamente independente da forma como os dados são persistidos.
+
+![Image](https://github.com/user-attachments/assets/ba93cfa7-5204-450d-8618-fc1174cd20c9)
+
 
 ---
 
@@ -11,13 +16,11 @@ O modelo foi projetado para garantir **baixo acoplamento (Low Coupling)**:
 A arquitetura é organizada em quatro pacotes principais:
 
 
----
-
 ## 1. **Pacote: `com.ecommerce.view` (Camada de Apresentação)**
 
 ### **Responsabilidade**
-Interagir com o usuário final (Cliente, Funcionário, Gerente).  
-Não contém regras de negócio complexas.
+* Interagir com o usuário final (Cliente, Funcionário, Gerente).  
+* Não contém regras de negócio complexas.
 
 ### **Conteúdo**
 - **Pages:** Telas do protótipo definido no TG2  
@@ -28,15 +31,15 @@ Não contém regras de negócio complexas.
   - Scripts de frontend
 
 ### **Dependência**
-Envia requisições para o pacote **controller**.
+* Envia requisições para o pacote **controller**.
 
 ---
 
 ## 2. **Pacote: `com.ecommerce.controller` (Camada de Controle/Aplicação)**
 
 ### **Responsabilidade**
-Funciona como o *orquestrador* do sistema.  
-Implementa o padrão **GRASP Controller**.
+* Funciona como o *orquestrador* do sistema.  
+* Implementa o padrão **GRASP Controller**.
 
 ### **Ações**
 - Recebe dados da *View*  
@@ -54,8 +57,8 @@ Implementa o padrão **GRASP Controller**.
 ## 3. **Pacote: `com.ecommerce.model` (Camada de Domínio)**
 
 ### **Responsabilidade**
-Contém as **entidades** e **regras de negócio essenciais**.  
-Implementa o padrão **GRASP Information Expert**.
+* Contém as **entidades** e **regras de negócio essenciais**.  
+* Implementa o padrão **GRASP Information Expert**.
 
 ### **Conteúdo**
 **Entidades:**
@@ -72,7 +75,7 @@ Implementa o padrão **GRASP Information Expert**.
 - Regras de cupom (RB02)
 
 ### **Característica Chave**
-**Não depende de nenhum outro pacote**  
+* **Não depende de nenhum outro pacote**  
 (Isolamento completo do domínio)
 
 ---
@@ -80,8 +83,8 @@ Implementa o padrão **GRASP Information Expert**.
 ## 4. **Pacote: `com.ecommerce.infrastructure` (Camada de Infraestrutura e Dados)**
 
 ### **Responsabilidade**
-Conexão com serviços externos como **BD** e **APIs**.  
-Usa os padrões **Pure Fabrication** e **Protected Variations**.
+* Conexão com serviços externos como **BD** e **APIs**.  
+* Usa os padrões **Pure Fabrication** e **Protected Variations**.
 
 ### **Conteúdo**
 - **Repositories (DAO):**  
