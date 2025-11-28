@@ -1,118 +1,58 @@
-## **Diagrama de Pacotes (Modelo em MVC Estendido)**
+# TG6 – Descrição da Arquitetura do Sistema  
+## Diagrama de Pacotes
 
-A arquitetura do sistema de E-commerce segue o padrão **MVC estendido**, incorporando as camadas de **Serviços** e **Infraestrutura**.
+A arquitetura do sistema foi representada por meio de um **Diagrama de Pacotes UML**, conforme solicitado no TG6. Esse tipo de diagrama permite visualizar os principais módulos do sistema e as dependências entre eles, fornecendo uma visão clara e organizada da estrutura global do software.
 
-
-O modelo foi projetado para garantir **baixo acoplamento (Low Coupling)**:  
-- A *View* não conhece a *Infraestrutura*.  
-- O *Domínio* é completamente independente da forma como os dados são persistidos.
-
-![Image](https://github.com/user-attachments/assets/ba93cfa7-5204-450d-8618-fc1174cd20c9)
-
+Para este projeto, adotamos uma **Arquitetura em Camadas**, separando o sistema em módulos de responsabilidade distinta. Cada camada foi representada como um **pacote**, contendo internamente os componentes relacionados (classes, interfaces e serviços), mas sem detalhá-los no diagrama, uma vez que o objetivo é mostrar apenas a organização de alto nível.
 
 ---
 
-## **Visão Geral dos Pacotes (Camadas)**
-A arquitetura é organizada em quatro pacotes principais:
+## Camadas (Pacotes) da Arquitetura
 
-
-## 1. **Pacote: `com.ecommerce.view` (Camada de Apresentação)**
-
-### **Responsabilidade**
-* Interagir com o usuário final (Cliente, Funcionário, Gerente).  
-* Não contém regras de negócio complexas.
-
-### **Conteúdo**
-- **Pages:** Telas do protótipo definido no TG2  
-  (Página Inicial, Detalhes do Produto, Carrinho, Checkout)
-- **Assets:**  
-  - Estilos (CSS)  
-  - Imagens  
-  - Scripts de frontend
-
-### **Dependência**
-* Envia requisições para o pacote **controller**.
+### **1. `apresentacao` (UI)**
+Responsável pela interação com o usuário.  
+Contém as telas, controladores e elementos que realizam a comunicação entre o usuário e o sistema.  
+Depende da camada de **servico** para acessar as funcionalidades de negócio.
 
 ---
 
-## 2. **Pacote: `com.ecommerce.controller` (Camada de Controle/Aplicação)**
-
-### **Responsabilidade**
-* Funciona como o *orquestrador* do sistema.  
-* Implementa o padrão **GRASP Controller**.
-
-### **Ações**
-- Recebe dados da *View*  
-- Valida informações  
-- Encaminha para o *Domínio* ou *Infraestrutura*
-
-### **Conteúdo**
-- `ControladorCompra` – Coordena o fluxo de checkout  
-- `ControladorProduto` – Gerencia cadastro/edição de produtos  
-- `ControladorRelatorio` – Atende solicitações do Gerente  
-- **DTOs** – Objetos simples para troca de dados View ↔ Controller
+### **2. `servico` (Aplicação)**
+Camada intermediária responsável pela orquestração das operações.  
+Recebe requisições da camada de **apresentacao** e coordena a execução das regras de negócio presentes no domínio.  
+Depende da camada de **dominio**.
 
 ---
 
-## 3. **Pacote: `com.ecommerce.model` (Camada de Domínio)**
-
-### **Responsabilidade**
-* Contém as **entidades** e **regras de negócio essenciais**.  
-* Implementa o padrão **GRASP Information Expert**.
-
-### **Conteúdo**
-**Entidades:**
-- Cliente  
-- Produto  
-- VariacaoProduto  
-- Carrinho  
-- Pedido  
-- Pagamento  
-
-**Regras de Negócio:**
-- Validação de estoque (RB01)  
-- Cálculo do total do pedido  
-- Regras de cupom (RB02)
-
-### **Característica Chave**
-* **Não depende de nenhum outro pacote**  
-(Isolamento completo do domínio)
+### **3. `dominio`**
+Representa o núcleo do sistema, contendo as regras de negócio, entidades e lógica essencial.  
+Nesta arquitetura, o pacote **dominio** realiza chamadas para a camada de **persistencia**, uma vez que precisa armazenar ou recuperar informações do banco de dados.  
+Esse fluxo segue o que foi orientado pelo professor.
 
 ---
 
-## 4. **Pacote: `com.ecommerce.infrastructure` (Camada de Infraestrutura e Dados)**
-
-### **Responsabilidade**
-* Conexão com serviços externos como **BD** e **APIs**.  
-* Usa os padrões **Pure Fabrication** e **Protected Variations**.
-
-### **Conteúdo**
-- **Repositories (DAO):**  
-  - `PedidoRepository`  
-  - `ProdutoRepository`
-- **GatewayPagamentoImpl:**  
-  Implementação concreta para gateways externos (Stripe, PayPal)
-- **ServicoEmail:**  
-  Envio de e-mails transacionais
+### **4. `persistencia` (Infraestrutura)**
+Contém os mecanismos de acesso a dados: repositórios, DAOs e adaptadores de infraestrutura.  
+Atende às solicitações do domínio quanto à leitura e gravação de informações.
 
 ---
 
-## **Fluxo de Dependência entre as Camadas**
+## Dependências entre Pacotes
 
-| Fluxo | Descrição | Exemplo |
-|-------|-----------|---------|
-| **View → Controller** | A interface chama o controlador. | Usuário clica em *Finalizar Compra*. |
-| **Controller → Model** | Criação/manipulação de entidades do domínio. | Controller cria `Pedido`. |
-| **Controller → Infrastructure** | Serviço externo ou persistência. | Chama Gateway de Pagamento ou Repository. |
-| **Infrastructure → Model** | Banco salva/recupera objetos do modelo. | `ProdutoRepository` salva `Produto`. |
+As dependências da arquitetura seguem o seguinte fluxo:
+
+**apresentacao → servico → dominio → persistencia**
+
+Esse fluxo garante:
+
+- Separação clara de responsabilidades  
+- Baixo acoplamento entre as partes  
+- Facilidade de manutenção e evolução do sistema  
+- Alinhamento com arquiteturas tradicionais em camadas  
 
 ---
 
-## **Resumo**
-A arquitetura em camadas garante:
-- Baixo acoplamento  
-- Organização lógica clara  
-- Fácil manutenção  
-- Independência do domínio  
-- Facilidade para troca de infraestrutura (BD, gateway, etc.)
+## Diagrama de Pacotes
 
+Abaixo está o Diagrama de Pacotes representando visualmente a organização descrita acima:
+
+<img width="1985" height="3207" alt="diag_pacotes" src="https://github.com/user-attachments/assets/2b7fc8f1-0422-4bf3-acc2-73c7811e7334" />
